@@ -8,9 +8,9 @@ Single-room, real-time chat: TypeScript + Bun.serve + native WebSocket, SQLite p
 - `bun run build` — `bun build --target=bun` for the server then `bun build --target=browser` for the client. Produces `dist/server/index.js` and `public/bundle.js`.
 - `bun start` — `bun dist/server/index.js`. Runs compiled output only; no `--env-file`, so production config comes from real process env vars (e.g. what `docker-compose.yml` sets), not a baked-in `.env`.
 - `bun test` — `bun test --isolate`. All tests are colocated with source — there is no separate `tests/` directory.
-- `bun run typecheck` — `bunx tsc -p tsconfig.server.json --noEmit && bunx tsc -p tsconfig.client.json --noEmit`. Bun's compiler does not typecheck; `tsc --noEmit` with `strict: true` is the typecheck. There is no server emit tsconfig.
+- `bun run typecheck` — `bun check -p tsconfig.server.json && bun check -p tsconfig.client.json`. Uses Bun's built-in typechecker with strict flags from `tsconfig.base.json`. There is no server emit tsconfig.
 - `bun run lint` — `biome lint .`.
-- `docker compose up --build` — builds the multi-stage `Dockerfile` (`oven/bun:1.4.0`) and starts the app on port 3000 with a persistent named volume. Not exercised in this environment (no local Docker); verify manually before relying on it.
+- `docker compose up --build` — builds the multi-stage `Dockerfile` (`oven/bun:1.5.0`) and starts the app on port 3000 with a persistent named volume. Not exercised in this environment (no local Docker); verify manually before relying on it.
 
 ## File map
 
